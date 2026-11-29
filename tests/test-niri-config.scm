@@ -369,6 +369,15 @@ create-virtual 支持），其次 pinned niri-26.04。都不存在时返回 #f
 (test-equal "region screenshot binds (Print, Mod+Shift+S) show the frozen frame fullscreen"
             2
             (count-substring "--fullscreen current-screen" %common-kdl))
+(test-equal "region screenshot binds use the dedicated fullscreen app-id"
+            2
+            (count-substring "--app-id org.satty.satty.Region" %common-kdl))
+(test-assert "region screenshot app-id opens fullscreen directly (no smart-size window)"
+             ;; 小窗→全屏 的过渡会被 niri 当作布局插入 + resize 动画播放，
+             ;; 规则让区域编辑器在 initial configure 就是全屏。
+             (and (string-contains %common-kdl
+                                   "match app-id=r#\"^org\\.satty\\.satty\\.Region$\"#")
+                  (string-contains %common-kdl "open-fullscreen true")))
 (test-assert "region screenshot freezes the active output before selecting"
              (string-contains %common-kdl
                               "niri msg --json focused-output | jq -r .name"))
