@@ -119,8 +119,7 @@
 
 ;; ── 5b. sunshine 的 session owner 是 niri spawn-at-startup ──
 (test-assert "common.kdl spawns sunshine (session-owned streaming host)"
-             (string-contains %common-kdl
-                              "spawn-at-startup \"sunshine\""))
+             (string-contains %common-kdl "spawn-at-startup \"sunshine\""))
 
 ;; ── 6. noctalia.kdl ownership：entrypoint 只 include，不安装 ─
 (test-assert "config.kdl includes noctalia.kdl (entrypoint contract)"
@@ -363,22 +362,24 @@ create-virtual 支持），其次 pinned niri-26.04。都不存在时返回 #f
 ;; slurp 拖选」，也不得再把全屏 satty 当取景器（普通窗口会触发 niri 的
 ;; window-open/全屏过渡动画，而 overlay 不会）。
 (define (count-substring needle haystack)
-  (let loop ((start 0) (count 0))
+  (let loop
+    ((start 0)
+     (count 0))
     (let ((idx (string-contains haystack needle start)))
       (if idx
-          (loop (+ idx (string-length needle)) (+ count 1))
-          count))))
+          (loop (+ idx
+                   (string-length needle))
+                (+ count 1)) count))))
 
-(test-equal "region screenshot binds (Print, Mod+Shift+S) freeze via wayfreeze"
-            2
-            (count-substring "--after-freeze-cmd" %common-kdl))
-(test-equal "region screenshot binds hand off to the satty-shot helper"
-            2
+(test-equal
+ "region screenshot binds (Print, Mod+Shift+S) freeze via wayfreeze" 2
+ (count-substring "--after-freeze-cmd" %common-kdl))
+(test-equal "region screenshot binds hand off to the satty-shot helper" 2
             (count-substring "\"exec satty-shot $PPID\"" %common-kdl))
-(test-assert "region screenshot does not open satty fullscreen as the viewfinder"
-             (and (not (string-contains %common-kdl "--initial-tool crop"))
-                  (not (string-contains %common-kdl
-                                        "--fullscreen current-screen"))))
+(test-assert
+ "region screenshot does not open satty fullscreen as the viewfinder"
+ (and (not (string-contains %common-kdl "--initial-tool crop"))
+      (not (string-contains %common-kdl "--fullscreen current-screen"))))
 (test-assert "region screenshot no longer drags on the live screen via slurp"
              (not (string-contains %common-kdl "region=\"$(slurp)\"")))
 (test-end "niri-config")

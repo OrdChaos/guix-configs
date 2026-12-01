@@ -25,29 +25,34 @@
 (test-begin "satty")
 
 (define (read-file path)
-  (call-with-input-file path get-string-all))
+  (call-with-input-file path
+    get-string-all))
 
 (define (last-index haystack needle)
   "Return the index of the last occurrence of NEEDLE in HAYSTACK, or #f."
-  (let loop ((start 0) (found #f))
+  (let loop
+    ((start 0)
+     (found #f))
     (let ((idx (string-contains haystack needle start)))
       (if idx
-          (loop (+ idx 1) idx)
-          found))))
+          (loop (+ idx 1) idx) found))))
 
-(define %helper "modules/guixcfg/apps/satty/satty-shot")
+(define %helper
+  "modules/guixcfg/apps/satty/satty-shot")
 
 (define %home-files
-  (service-value
-   (find (lambda (s)
-           (eq? 'satty-config (service-type-name (service-kind s))))
-         (application-home-services %satty))))
+  (service-value (find (lambda (s)
+                         (eq? 'satty-config
+                              (service-type-name (service-kind s))))
+                       (application-home-services %satty))))
 
-(define %helper-entry (assoc ".local/bin/satty-shot" %home-files))
+(define %helper-entry
+  (assoc ".local/bin/satty-shot" %home-files))
 
 (test-assert "satty app declares satty, grim, slurp and wayfreeze"
              (let ((names (map (lambda (p)
-                                 (and (package? p) (package-name p)))
+                                 (and (package? p)
+                                      (package-name p)))
                                (application-home-packages %satty))))
                (and (member "satty" names)
                     (member "grim" names)
@@ -63,7 +68,8 @@
              (let* ((s (read-file %helper))
                     (stop (last-index s "stop_freeze"))
                     (editor (string-contains s "satty --filename")))
-               (and stop editor (< stop editor))))
+               (and stop editor
+                    (< stop editor))))
 
 (test-assert "satty-shot captures the selected region from the frozen frame"
              (let ((s (read-file %helper)))
@@ -76,26 +82,27 @@
 (define %helper-file
   (let* ((store (open-connection))
          (lowered (run-with-store store
-                    (lower-object (cadr %helper-entry)))))
+                                  (lower-object (cadr %helper-entry)))))
     (if (derivation? lowered)
         (begin
-          (build-derivations store (list lowered))
-          (derivation->output-path lowered))
-        lowered)))
+          (build-derivations store
+                             (list lowered))
+          (derivation->output-path lowered)) lowered)))
 
 (test-assert "satty-shot wrapper is executable in the store"
-             (not (zero? (logand (stat:mode (stat %helper-file)) #o111))))
+             (not (zero? (logand (stat:mode (stat %helper-file)) #x49))))
 
 (define (write-executable path text)
-  (call-with-output-file path (lambda (port) (display text port)))
+  (call-with-output-file path
+    (lambda (port)
+      (display text port)))
   (chmod path #o755))
 
 (define %slurp-stub
   "#!/bin/sh\necho \"10,10 20x20\"\n")
 
 (define %grim-stub
-  (string-append "#!/bin/sh\n"
-                 "# Last argument is the output file.\n"
+  (string-append "#!/bin/sh\n" "# Last argument is the output file.\n"
                  "for last; do :; done\n"
                  "printf 'P6\\n2 2\\n255\\n' > \"$last\"\n"))
 
@@ -103,7 +110,8 @@
   (string-append "#!/bin/sh\n"
                  "while [ $# -gt 0 ]; do\n"
                  "  case \"$1\" in\n"
-                 "    --filename) shift; cp \"$1\" \"$SATTY_OUT\" || exit 1 ;;\n"
+                 "    --filename) shift; cp \"$1\" \"$SATTY_OUT\" || exit 1 ;;
+"
                  "  esac\n"
                  "  shift\n"
                  "done\n"))
@@ -129,10 +137,12 @@ process.  Return (EXIT-STATUS TERM-SIG SATTY-OUT-EXISTS PPM-HEADER)."
       (if (zero? pid)
           (execlp "sleep" "sleep" "60")
           (let ((status (begin
-                          (setenv "PATH" (string-append bin ":" old-path))
+                          (setenv "PATH"
+                                  (string-append bin ":" old-path))
                           (setenv "XDG_RUNTIME_DIR" run)
                           (setenv "SATTY_OUT" out)
-                          (system* %helper-file (number->string pid))))
+                          (system* %helper-file
+                                   (number->string pid))))
                 (waited (waitpid pid)))
             (setenv "PATH" old-path)
             (unsetenv "XDG_RUNTIME_DIR")
@@ -142,14 +152,15 @@ process.  Return (EXIT-STATUS TERM-SIG SATTY-OUT-EXISTS PPM-HEADER)."
                    (header (and exists?
                                 (call-with-input-file out
                                   (lambda (port)
-                                    (bytevector->u8-list
-                                     (get-bytevector-n port 2)))))))
+                                    (bytevector->u8-list (get-bytevector-n
+                                                          port 2)))))))
               (when (file-exists? root)
                 (delete-file-recursively root))
               (list status term-sig exists? header)))))))
 
 (test-equal "satty-shot captures, stops the freeze, then opens satty"
-            (list 0 15 #t (list 80 54))
+            (list 0 15 #t
+                  (list 80 54))
             (run-helper %slurp-stub))
 
 (test-equal "satty-shot cancels without opening satty"

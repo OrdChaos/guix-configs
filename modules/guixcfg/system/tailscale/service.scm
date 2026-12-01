@@ -141,10 +141,14 @@
                              (lambda args
                                "")))
                     (define (status-state? text state)
-                      (or (string-contains
-                           text (string-append "\"BackendState\": \"" state "\""))
-                          (string-contains
-                           text (string-append "\"BackendState\":\"" state "\""))))
+                      (or (string-contains text
+                                           (string-append
+                                                          "\"BackendState\": \""
+                                                          state "\""))
+                          (string-contains text
+                                           (string-append
+                                                          "\"BackendState\":\""
+                                                          state "\""))))
                     (define (run-up)
                       (let ((status (system* tailscale
                                              #$@(tailscale-up-arguments config))))
@@ -210,10 +214,9 @@ root。tailscaled 刚启动时 socket 可能尚不可用，因此有界重试。
                       #$tailscale-command)
                     (let loop
                       ((attempt 0))
-                      (let ((status
-                             (system* tailscale "set"
-                                      (string-append "--operator="
-                                                     #$operator))))
+                      (let ((status (system* tailscale "set"
+                                             (string-append "--operator="
+                                                            #$operator))))
                         (if (zero? status)
                             (exit 0)
                             (if (< attempt 10)

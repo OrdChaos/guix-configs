@@ -175,6 +175,7 @@ shell；源明文绝不进 argv/environment/日志（成功日志只报路径）
                                                                                  get-string-all))
                                                                              (lambda args
                                                                                
+                                                                               
                                                                                (fail!
                                                                                 (string-append
                                                                                  "cannot read source secret "
@@ -194,6 +195,7 @@ shell；源明文绝不进 argv/environment/日志（成功日志只报路径）
                                                                                    (string-null?
                                                                                     content)
                                                                                
+                                                                               
                                                                                (fail!
                                                                                 (string-append
                                                                                  "empty file source "
@@ -201,9 +203,11 @@ shell；源明文绝不进 argv/environment/日志（成功日志只报路径）
                                                                              (when 
                                                                                    (string-contains
                                                                                     content
+
                                                                                     
                                                                                     (string
                                                                                      #\nul))
+                                                                               
                                                                                
                                                                                (fail!
                                                                                 (string-append
@@ -213,8 +217,10 @@ shell；源明文绝不进 argv/environment/日志（成功日志只报路径）
                                                                                      (file-exists?
                                                                                       %mihomo-file-subscriptions-dir)
                                                                                
+                                                                               
                                                                                (mkdir
                                                                                 %mihomo-file-subscriptions-dir)
+
                                                                                
                                                                                (chmod
                                                                                 %mihomo-file-subscriptions-dir
@@ -223,6 +229,7 @@ shell；源明文绝不进 argv/environment/日志（成功日志只报路径）
                                                                               target
                                                                               (lambda 
                                                                                       (port)
+                                                                                
                                                                                 
                                                                                 (display
                                                                                  content

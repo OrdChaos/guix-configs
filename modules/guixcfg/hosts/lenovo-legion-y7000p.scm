@@ -103,13 +103,11 @@
       (packages (cons %prime-run-wrapper
                       (home-environment-packages base))))))
 
-
 ;; laptop 的 runtime secrets：mihomo（模块持有，所有设备共用）+
 ;; tailscale（profile 级 reusable preauth key，仅首次入网）+
 ;; applications（registry 聚合）。无 VM 测试 sentinel（那是测试机专属）。
 (define %lenovo-legion-y7000p-secrets
-  (append %mihomo-secrets
-          %tailscale-secrets
+  (append %mihomo-secrets %tailscale-secrets
           (applications-secrets %applications)))
 
 ;; Machine-owned system state on the ephemeral root:
@@ -118,8 +116,7 @@
 ;;   - BlueZ pairing state (/var/lib/bluetooth).
 (define %laptop-additional-machine-state-rules
   (list %network-manager-connections-persistence-rule
-        %laptop-bluetooth-persistence-rule
-        %tailscale-data-persistence-rule))
+        %laptop-bluetooth-persistence-rule %tailscale-data-persistence-rule))
 
 (define %laptop-persistence
   (host-persistence #:additional-machine-state-rules

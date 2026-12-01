@@ -19,7 +19,8 @@
   (call-with-input-file "modules/guixcfg/system/firewall.nft"
     get-string-all))
 
-(define (contains? s) (string-contains %ruleset s))
+(define (contains? s)
+  (string-contains %ruleset s))
 
 (test-begin "firewall")
 
@@ -54,17 +55,18 @@
                   (contains? "mld-listener-query")))
 
 (test-assert "icmp error types are accepted"
-             (contains? "icmp type { destination-unreachable, time-exceeded, parameter-problem }"))
+             (contains?
+              "icmp type { destination-unreachable, time-exceeded, parameter-problem }"))
 
 ;; ── 2. 必须被拒绝的暴露面（LAN/公网不放服务端口）─────────────
 (test-assert "lan/public ssh is not allowed"
              (not (contains? "dport 22")))
 
 (test-assert "sunshine streaming ports are not allowed on physical interfaces"
-             (and (not (contains? "47984"))
-                  (not (contains? "48010"))
-                  (not (contains? "47998"))
-                  (not (contains? "47990"))))
+ (and (not (contains? "47984"))
+      (not (contains? "48010"))
+      (not (contains? "47998"))
+      (not (contains? "47990"))))
 
 ;; ── 3. 不拥有其他 nft 表 ────────────────────────────────────
 (test-assert "ruleset does not flush other tables (mihomo ownership)"
@@ -74,7 +76,8 @@
 (define %nft-service
   (find (lambda (svc)
           (and (service? svc)
-               (eq? 'nftables (service-type-name (service-kind svc)))))
+               (eq? 'nftables
+                    (service-type-name (service-kind svc)))))
         %lenovo-legion-y7000p-services))
 
 (test-assert "laptop contributes exactly one nftables service"
@@ -83,7 +86,8 @@
                      (length (filter (lambda (svc)
                                        (and (service? svc)
                                             (eq? 'nftables
-                                                 (service-type-name (service-kind svc)))))
+                                                 (service-type-name (service-kind
+                                                                     svc)))))
                                      %lenovo-legion-y7000p-services)))))
 
 (test-assert "nftables service points at the source-relative ruleset"
@@ -91,7 +95,7 @@
                (and (nftables-configuration? conf)
                     (local-file? (nftables-configuration-ruleset conf))
                     (string=? "firewall.nft"
-                              (local-file-name
-                               (nftables-configuration-ruleset conf))))))
+                              (local-file-name (nftables-configuration-ruleset
+                                                conf))))))
 
 (test-end "firewall")

@@ -30,7 +30,7 @@
              (ice-9 match)
              (ice-9 pretty-print)
              (srfi srfi-1))
- ;every
+;every
 
 ;; Channel files are evaluated in an isolated module exposing only these
 ;; bindings; mirrors %safe-channel-bindings in guix/scripts/pull.scm so a

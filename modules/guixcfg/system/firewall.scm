@@ -33,5 +33,4 @@
   "Host input firewall：default-deny + tailnet allow-all + LAN discovery。
 规则内容来自 source-relative 的 firewall.nft。"
   (service nftables-service-type
-           (nftables-configuration
-            (ruleset (local-file "firewall.nft")))))
+           (nftables-configuration (ruleset (local-file "firewall.nft")))))

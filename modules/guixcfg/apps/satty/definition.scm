@@ -33,8 +33,9 @@
 (define %satty-shot
   (program-file "satty-shot"
                 #~(begin
-                    (apply execl #$(file-append bash "/bin/bash")
-                           "bash" #$%satty-shot-script
+                    (apply execl
+                           #$(file-append bash "/bin/bash") "bash"
+                           #$%satty-shot-script
                            (cdr (command-line))))))
 
 (define %satty
@@ -46,5 +47,4 @@
                                                        (local-file
                                                         "config.toml"
                                                         "satty-config.toml"))
-                                                      (".local/bin/satty-shot" ,
-                                                       %satty-shot)))))))
+                                                      (".local/bin/satty-shot" ,%satty-shot)))))))
