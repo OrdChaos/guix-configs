@@ -1,0 +1,70 @@
+# Host input firewall (laptop).
+#
+# Policy (see docs/architecture/network.md §8):
+#   - input: default deny (IPv4 + IPv6, inet table)
+#   - loopback: allow (local-only services)
+#   - tailnet (tailscale0): allow all
+#   - physical LAN: discovery/infrastructure only (DHCP, mDNS, SSDP,
+#     ICMP echo, IPv6 ND/RA/MLD); no SSH / Sunshine / Web UI
+#   - public inbound: denied, except ICMP/ICMPv6 error types (PMTUD/ND)
+#     and UDP 41641 (Tailscale WireGuard endpoint)
+#   - output: allow; forward: deny (this host is not a router)
+#
+# Do NOT reset the whole nftables ruleset here: mihomo owns its own nft
+# table for TUN auto-redirect, and the Guix nftables service stop action
+# resets every table. Only the input chain belongs to this policy.
+
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+
+    # State tracking.
+    ct state invalid counter drop comment "invalid"
+    ct state established,related accept
+
+    # Local-only services on 127.0.0.1 / ::1.
+    iifname "lo" accept
+
+    # DHCP client replies (LAN-scoped; physical interface clients use
+    # AF_PACKET and bypass this path, this is for UDP-stack clients).
+    ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } \
+      udp sport 67 udp dport 68 accept comment "dhcpv4 client"
+    ip6 saddr fe80::/10 udp sport 547 udp dport 546 accept comment "dhcpv6 client"
+
+    # ICMP/ICMPv6 errors are required for PMTUD and IPv6 operation; echo
+    # requests are only accepted from the LAN below.
+    ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } \
+      accept comment "icmp errors"
+    ip6 nexthdr icmpv6 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert, mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } \
+      accept comment "icmpv6 errors/nd/mld"
+
+    # Tailscale WireGuard direct endpoint (authenticated by WireGuard;
+    # without it tailscaled degrades to DERP relays).
+    udp dport 41641 accept comment "tailscale wireguard"
+
+    # Tailnet: allow all. Identity is the tailnet WireGuard key, not the
+    # address family; interface matching covers IPv4 and IPv6.
+    iifname "tailscale0" accept comment "tailnet allow-all"
+
+    # Physical LAN discovery/infrastructure (general private/link-local
+    # sources, portable across home and other LANs).
+    ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } \
+      udp dport { 5353, 1900 } accept comment "lan mdns/ssdp"
+    ip6 saddr fe80::/10 udp dport { 5353, 1900 } accept comment "lan mdns/ssdp v6"
+    ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } \
+      icmp type echo-request accept comment "lan ping"
+    ip6 saddr fe80::/10 icmpv6 type echo-request accept comment "lan ping v6"
+
+    # Everything else (public inbound, LAN service ports, tailnet-only
+    # ports on physical interfaces) is denied.
+    counter drop comment "default drop"
+  }
+
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+  }
+
+  chain output {
+    type filter hook output priority 0; policy accept;
+  }
+}

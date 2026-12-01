@@ -47,6 +47,7 @@
   #:use-module (guixcfg system power) ;TLP + tlp-pd（laptop 专属）
   #:use-module (guixcfg system bluetooth) ;BlueZ userspace + pairing state（laptop 专属）
   #:use-module (guixcfg system printing laptop) ;CUPS + physical-printer inventory（laptop 专属）
+  #:use-module (guixcfg system firewall) ;host input firewall（laptop 专属）
   #:use-module (guixcfg users user) ;%primary-user（结构事实权威源）
   #:use-module (guixcfg home user) ;guix-home（挂入 system）
   #:use-module (guixcfg security secrets) ;secrets 部署机制
@@ -176,6 +177,10 @@
                                                           %laptop-bluetooth-services
                                                           ;; CUPS queue + HP LaserJet 1020 USB firmware loader.
                                                           %laptop-printing-services
+                                                          ;; Host input firewall（default-deny + tailnet
+                                                          ;; allow-all + LAN discovery；docs/architecture/
+                                                          ;; network.md §8）。
+                                                          (list (firewall-service))
                                                           ;; Tailscale 客户端 + 首次入网（profile 级 key）。
                                                           (tailscale-services
                                                            #:login-server

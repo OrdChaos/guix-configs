@@ -1,7 +1,8 @@
 # System networking architecture（网络全链路）
 
 本文件是横切总结；DNS 细节见 `dns.md`，Mihomo 细节见
-`mihomo.md`，订阅 secret 链见 `secrets.md`。
+`mihomo.md`，订阅 secret 链见 `secrets.md`，host input firewall
+见 `firewall.scm`（§8）。
 
 ## 1. 全景图
 
@@ -149,3 +150,52 @@ root guixcfg-dns-mode applier
 - `tests/test-machine-state-persistence.scm`：通用机制。
 
 测试不依赖公网实际 DNS 或 DHCP 地址，只验证机制与 ownership。
+
+---
+
+## 8. Input firewall（host policy）
+
+Laptop-only host 入站过滤：`(guixcfg system firewall)` →
+pinned Guix 官方 `nftables-service-type`，规则内容是同目录的
+`firewall.nft`（source-relative `local-file`）。VM 不引用该模块。
+
+设计原则：**LAN 不是信任边界，tailnet 才是**。tailnet 身份由
+WireGuard key 保证（与当前连接的是哪个 WiFi 无关），因此把
+"远程可用"收敛到 `tailscale0`；物理 LAN 只保留局域网基础设施/
+发现流量；公网入站默认拒绝。
+
+| 来源 | 允许内容 |
+|---|---|
+| `lo` | 全部（CUPS 631、DSH 3080、mihomo 9090、SmartDNS 53/15353 等本地服务） |
+| 所有接口 | `ct state established,related`；invalid drop；DHCP 客户端；ICMP/ICMPv6 错误类；IPv6 ND/RA/MLD；UDP 41641（Tailscale WireGuard） |
+| `tailscale0` | 全部（tailnet allow-all：SSH、Sunshine、以及任意 tailnet 服务） |
+| 物理 LAN（RFC1918 / `fe80::/10`） | 仅 mDNS/SSDP（5353/1900）、ICMP echo、DHCP |
+| 公网 | 除上述 ICMP 错误类 / UDP 41641 外一律 drop |
+| `forward` | default drop（本机不做路由器；mihomo/Tailscale 都是用户态转发） |
+| `output` | accept（DNS/mihomo/Tailscale/更新依赖） |
+
+关键边界：
+
+- 只做 `input` 过滤；mihomo 的 TUN/auto-redirect 与 nft 表、Tailscale
+  用户态转发各自拥有，规则文件不写 `flush ruleset`。
+- Guix nftables service 的 **stop 动作是 `nft flush ruleset`**（会清掉
+  mihomo 自有表）；运行中不要 stop/restart 该服务。
+- tailnet allow-all 只对**绑 0.0.0.0 / tailscale IP** 的监听生效；
+  绑 127.0.0.1 的服务（CUPS、DSH、mihomo controller、SmartDNS）不会
+  因此变成 tailnet 可达。
+- Sunshine 的 Moonlight 端口与 SSH 只经 tailnet 放行；物理 LAN 与公网
+  入站均被拒绝。Sunshine 自身的 `upnp` 保持关闭。
+- mihomo 的 TUN redir 监听是**随机端口**的内部 REDIRECT 目标，
+  不是可对外服务；不要把它写进规则。
+
+运维与恢复：
+
+| 操作 | 方法 |
+|---|---|
+| 查看规则 | root：`nft list ruleset` |
+| 查看本机监听 | `ss -lntup` |
+| 应急放行（本机 console） | root：`nft flush ruleset`（会同时清掉 mihomo 表，随后重启 mihomo） |
+| 恢复路径 | tty2 minggety（interactive-session-ready 之后可用） |
+
+测试：`tests/test-firewall.scm`（静态规则契约 + laptop host 的
+nftables service 接线）。
