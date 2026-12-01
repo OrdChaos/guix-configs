@@ -117,6 +117,11 @@
              (not (string-contains %common-kdl
                                    "spawn-at-startup \"gnome-keyring")))
 
+;; ── 5b. sunshine 的 session owner 是 niri spawn-at-startup ──
+(test-assert "common.kdl spawns sunshine (session-owned streaming host)"
+             (string-contains %common-kdl
+                              "spawn-at-startup \"sunshine\""))
+
 ;; ── 6. noctalia.kdl ownership：entrypoint 只 include，不安装 ─
 (test-assert "config.kdl includes noctalia.kdl (entrypoint contract)"
              (string-contains %config-kdl "include \"noctalia.kdl\""))
