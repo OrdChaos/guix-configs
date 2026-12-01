@@ -1,0 +1,38 @@
+#!/bin/sh
+# Frozen-screen region capture for Satty.
+#
+# Wayfreeze runs this script through `--after-freeze-cmd "exec satty-shot $PPID"`
+# once the frozen frame covers every output.  The script selects a region with
+# slurp, captures that region from the frozen image with grim, stops wayfreeze
+# (its overlay lives above normal windows and would hide the editor), and opens
+# satty for annotation.  Cancelling the selection leaves nothing behind.
+
+set -u
+
+wayfreeze_pid=${1:-}
+if [ -z "$wayfreeze_pid" ]; then
+    echo "satty-shot: usage: satty-shot WAYFREEZE-PID" >&2
+    exit 1
+fi
+
+stop_freeze() {
+    kill "$wayfreeze_pid" 2>/dev/null || true
+}
+
+dir=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/satty-shot.XXXXXX") || exit 1
+trap 'rm -rf "$dir"' EXIT
+
+region=$(slurp) || { stop_freeze; exit 0; }
+if [ -z "$region" ]; then
+    stop_freeze
+    exit 0
+fi
+
+grim -g "$region" -t ppm "$dir/shot.ppm" || { stop_freeze; exit 1; }
+
+# The frozen layer is on the overlay layer, above normal windows: stop it
+# before satty maps, otherwise the editor would be hidden behind it.
+stop_freeze
+sleep 0.05
+
+satty --filename "$dir/shot.ppm"

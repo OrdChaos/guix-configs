@@ -11,6 +11,7 @@
     "tests/test-dupriman.scm"
     "tests/test-nautilus.scm"
     "tests/test-niri-config.scm"
+    "tests/test-satty.scm"
     "tests/test-noctalia-seed.scm"
     "tests/test-selection.scm"
     "tests/test-vscode.scm"

@@ -110,24 +110,13 @@ window-rule {
     open-focused false
 }
 
-// Satty is a transient screenshot editor: whole-output captures open it as a
-// centered floating window; with no explicit floating position Niri centers it
-// in the current working area.
+// Satty is a transient screenshot editor.  With no explicit floating position,
+// Niri places each new window at the center of the current working area.
 window-rule {
     match app-id=r#"^org\.satty\.satty$"#
     open-floating true
     default-column-width { fixed 1400; }
     default-window-height { fixed 900; }
-}
-
-// Region captures pass a dedicated app-id (satty --app-id) and open fullscreen
-// directly.  A smart-sized window that requests fullscreen only after mapping
-// makes Niri animate a scrolling-layout insertion plus a fullscreen resize on
-// top of the window-open animation, which reads as a "sliding window" when the
-// freeze should just appear.
-window-rule {
-    match app-id=r#"^org\.satty\.satty\.Region$"#
-    open-fullscreen true
 }
 
 prefer-no-csd
@@ -626,19 +615,19 @@ binds {
 
 
     // ── Screenshots ──────────────────────────────────────────────────────────
-    // 先定格、再截取：按键瞬间 Grim 冻结当前输出，Satty 以全屏静态画面
-    // 呈现冻结帧，选区由 Satty 的 crop 工具在冻结帧上拖选——活动画面
-    // （例如正在播放的视频）不会在选区过程中继续变化。
-    //   Print / Mod+Shift+S  冻结当前输出 → Satty 全屏 crop 拖选 → 标注
+    // 先定格、再截取：Wayfreeze 把每个输出截成 layer-shell 冻结帧铺满屏幕
+    //（合成器 overlay，不是普通窗口，因此没有窗口弹出/滑动动画），Slurp 在
+    // 冻结帧上选区，Grim 截取该区域（截到的是冻结帧），最后交给 Satty
+    //（apps/satty）标注——活动画面（例如正在播放的视频）不会在选区过程中
+    // 继续变化。
+    //   Print / Mod+Shift+S  冻结屏幕 → 选区 → 窗口内标注
     //   Ctrl+Print           选择输出（Slurp）→ 捕获该输出 → 窗口内标注
-    //   Alt+Print            冻结整块布局 → 窗口内标注
-    // Satty 操作：拖选后按 Enter 确认选区（或直接选标注工具，crop 随之
-    // 确认；输出仍取选区），Enter 保存到 ~/Pictures/Screenshots 并复制到
-    // 剪贴板后退出；Esc 取消。区域截图带专用 app-id（窗口规则见上）以直接
-    // 全屏打开，避免「先开小窗再全屏」的过渡动画。
+    //   Alt+Print            抓取整块布局 → 窗口内标注
+    // satty-shot（apps/satty）负责选区、从冻结帧截图、结束定格并交接给
+    // Satty；取消选择时不启动标注窗口。
 
     Print {
-        spawn-sh "output=\"$(niri msg --json focused-output | jq -r .name)\" && grim -o \"$output\" -t ppm - | satty --app-id org.satty.satty.Region --filename - --fullscreen current-screen --initial-tool crop"
+        spawn "wayfreeze" "--hide-cursor" "--after-freeze-cmd" "exec satty-shot $PPID"
     }
 
     Ctrl+Print {
@@ -650,7 +639,7 @@ binds {
     }
 
     Mod+Shift+S {
-        spawn-sh "output=\"$(niri msg --json focused-output | jq -r .name)\" && grim -o \"$output\" -t ppm - | satty --app-id org.satty.satty.Region --filename - --fullscreen current-screen --initial-tool crop"
+        spawn "wayfreeze" "--hide-cursor" "--after-freeze-cmd" "exec satty-shot $PPID"
     }
 
 

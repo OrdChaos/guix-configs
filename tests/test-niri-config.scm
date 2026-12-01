@@ -352,10 +352,11 @@ create-virtual 支持），其次 pinned niri-26.04。都不存在时返回 #f
       (not (string-contains %common-kdl "create-virtual"))
       (not (string-contains %host-kdl "output \"virtual\""))))
 
-;; ── 13. 截图：按键瞬间定格，选区在冻结帧上完成 ───────────────
-;; Print / Mod+Shift+S 先由 Grim 冻结当前输出，再交给 Satty 全屏呈现
-;; 冻结帧、用 crop 工具拖选；不得回到「在活动画面上用 slurp 拖选」的
-;; 旧流程（视频等内容会在选区期间继续变化）。
+;; ── 13. 截图：先定格（wayfreeze 合成器 overlay），再在冻结帧上选区 ──
+;; Print / Mod+Shift+S 让 wayfreeze 冻结屏幕，并在冻结完成后调用
+;; satty-shot（apps/satty）做选区/截图/标注交接。不得回到「在活动画面上用
+;; slurp 拖选」，也不得再把全屏 satty 当取景器（普通窗口会触发 niri 的
+;; window-open/全屏过渡动画，而 overlay 不会）。
 (define (count-substring needle haystack)
   (let loop ((start 0) (count 0))
     (let ((idx (string-contains haystack needle start)))
@@ -363,24 +364,16 @@ create-virtual 支持），其次 pinned niri-26.04。都不存在时返回 #f
           (loop (+ idx (string-length needle)) (+ count 1))
           count))))
 
-(test-equal "region screenshot binds (Print, Mod+Shift+S) freeze then crop"
+(test-equal "region screenshot binds (Print, Mod+Shift+S) freeze via wayfreeze"
             2
-            (count-substring "--initial-tool crop" %common-kdl))
-(test-equal "region screenshot binds (Print, Mod+Shift+S) show the frozen frame fullscreen"
+            (count-substring "--after-freeze-cmd" %common-kdl))
+(test-equal "region screenshot binds hand off to the satty-shot helper"
             2
-            (count-substring "--fullscreen current-screen" %common-kdl))
-(test-equal "region screenshot binds use the dedicated fullscreen app-id"
-            2
-            (count-substring "--app-id org.satty.satty.Region" %common-kdl))
-(test-assert "region screenshot app-id opens fullscreen directly (no smart-size window)"
-             ;; 小窗→全屏 的过渡会被 niri 当作布局插入 + resize 动画播放，
-             ;; 规则让区域编辑器在 initial configure 就是全屏。
-             (and (string-contains %common-kdl
-                                   "match app-id=r#\"^org\\.satty\\.satty\\.Region$\"#")
-                  (string-contains %common-kdl "open-fullscreen true")))
-(test-assert "region screenshot freezes the active output before selecting"
-             (string-contains %common-kdl
-                              "niri msg --json focused-output | jq -r .name"))
+            (count-substring "\"exec satty-shot $PPID\"" %common-kdl))
+(test-assert "region screenshot does not open satty fullscreen as the viewfinder"
+             (and (not (string-contains %common-kdl "--initial-tool crop"))
+                  (not (string-contains %common-kdl
+                                        "--fullscreen current-screen"))))
 (test-assert "region screenshot no longer drags on the live screen via slurp"
              (not (string-contains %common-kdl "region=\"$(slurp)\"")))
 (test-end "niri-config")
