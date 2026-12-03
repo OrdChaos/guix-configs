@@ -2,7 +2,7 @@
        (name 'guix)
        (url "https://codeberg.org/guix/guix.git")
        (branch "master")
-       (commit "3874c8f7ec1b3edae38fb84532db0680c0b6885a")
+       (commit "d69c96f913bc02d7669e2e4ede45a87b4d2a8c8c")
        (introduction
         (make-channel-introduction
          "9edb3f66fd807b096b48283debdcddccfea34bad"
@@ -12,7 +12,7 @@
        (name 'nonguix)
        (url "https://gitlab.com/nonguix/nonguix")
        (branch "master")
-       (commit "6b8897cd6f3223b158c070cdc9cc638279f8c337")
+       (commit "c34986e6b23c50844cf7153596322a1e89714640")
        (introduction
         (make-channel-introduction
          "897c1a470da759236cc11798f4e0a5f7d4d59fbc"
@@ -22,7 +22,7 @@
        (name 'rosenthal)
        (url "https://codeberg.org/hako/rosenthal.git")
        (branch "trunk")
-       (commit "2f77ce5db22111c182ea9168b97f8ea23ab526c8")
+       (commit "6af9d5426fb8f33cb7109aed5b54eb31e2ca9a52")
        (introduction
         (make-channel-introduction
          "7677db76330121a901604dfbad19077893865f35"
@@ -32,7 +32,7 @@
        (name 'virelith)
        (url "https://github.com/ordchaos/virelith.git")
        (branch "master")
-       (commit "0e8b0c324a8c1f70d5002bed035b5d301f37b4db")
+       (commit "41a6076e521317f6e7bfda0a7972202cddd85c0b")
        (introduction
         (make-channel-introduction
          "cae11b77a64f281cc9ab45e20567e59efc37e96b"
@@ -42,7 +42,7 @@
        (name 'guix-rust-toolchain)
        (url "https://github.com/OrdChaos/guix-rust-toolchain.git")
        (branch "master")
-       (commit "7769fcb4d46da205da79861c51d57e9e12718fac")
+       (commit "294af7451b46736993814c7a08dcb7375669bd56")
        (introduction
         (make-channel-introduction
          "7eb3c7727b341ac671f1b7a06054a8aacc28cb52"
