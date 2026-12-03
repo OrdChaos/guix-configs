@@ -36,6 +36,7 @@
   #:use-module (guixcfg apps vscode extensions language-pack-zh-hans)
   #:use-module (guixcfg apps vscode extensions markdown-all-in-one)
   #:use-module (guixcfg apps vscode extensions nord-light)
+  #:use-module (guixcfg apps vscode extensions odin)
   #:use-module (guixcfg apps vscode extensions rust-analyzer)
   #:export (%vscode-extensions))
 
@@ -46,6 +47,7 @@
         vscode-extension-nord-light
         vscode-extension-rust-analyzer
         vscode-extension-clangd
+        vscode-extension-odin
         vscode-extension-dsh-tui-vscode
         vscode-extension-astro
         vscode-extension-even-better-toml

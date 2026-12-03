@@ -17,9 +17,9 @@
 (define-public vscode-extension-dsh-tui-vscode
   (let ((base (vscode-marketplace-extension "baobaolaodie"
                                             "dsh-tui-vscode"
-                                            "0.7.6"
+                                            "0.7.8"
                                             (base32
-                                             "0q219ykhhrylbcdmq4bwniry3nwwbkas71i5vihgx9d4p7wyd578")
+                                             "15p1ng7bb8c0yyl71diksal30h8kjkmsndp2nakwsw2sfsa3qxc7")
                                             #:license license:expat)))
     (package
       (inherit base)

@@ -5,6 +5,9 @@
     "extensions.autoCheckUpdates": false,
     "extensions.verifySignature": false,
     "rust-analyzer.server.path": "rust-analyzer",
+    "ols.server.path": "ols",
+    "ols.updates.checkOnStartup": false,
+    "ols.updates.askBeforeDownload": false,
     "terminal.integrated.profiles.linux": {
         "bash": {
             "path": "bash",

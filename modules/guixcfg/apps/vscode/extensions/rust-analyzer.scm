@@ -16,8 +16,8 @@
 (define-public vscode-extension-rust-analyzer
   (vscode-marketplace-extension "rust-lang"
                                 "rust-analyzer"
-                                "0.4.3070"
+                                "0.4.3141"
                                 (base32
-                                 "1fryz4wjclyj3hmh5gwhq4sq7di4nc0pflqd27gw1i6ls4d6zi69")
+                                 "0r4fp94c5y34s97hj11kx5vwsy61ylk9an1ly517fiwy50nkiqfk")
                                 #:target-platform "linux-x64"
                                 #:license (list license:expat license:asl2.0)))
