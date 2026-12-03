@@ -2,7 +2,7 @@
        (name 'guix)
        (url "https://codeberg.org/guix/guix.git")
        (branch "master")
-       (commit "d69c96f913bc02d7669e2e4ede45a87b4d2a8c8c")
+       (commit "701c77ffcaf7b00e8ad7eb334c4042f32842edfe")
        (introduction
         (make-channel-introduction
          "9edb3f66fd807b096b48283debdcddccfea34bad"
@@ -32,7 +32,7 @@
        (name 'virelith)
        (url "https://github.com/ordchaos/virelith.git")
        (branch "master")
-       (commit "41a6076e521317f6e7bfda0a7972202cddd85c0b")
+       (commit "c863ba71da2fcc4512d254b3b303ad1853d8ad17")
        (introduction
         (make-channel-introduction
          "cae11b77a64f281cc9ab45e20567e59efc37e96b"
