@@ -21,7 +21,7 @@
 (define-module (guixcfg apps odin definition)
   #:use-module (guix records)
   #:use-module (virelith packages odin) ;odin
-  #:use-module (virelith packages ols)  ;ols
+  #:use-module (virelith packages ols) ;ols
   #:use-module (guixcfg apps model)
   #:export (%odin))
 
