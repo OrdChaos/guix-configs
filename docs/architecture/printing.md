@@ -43,6 +43,26 @@ backend 上传 `sihp1020.dl`。这是设备 lifecycle，不是 CUPS queue state�
 因此 `/etc/cups/printers.conf` 和 CUPS 复制的 PPD 是 ephemeral root 上的
 derived state，绝不加入 persistent storage，也不存在第二个 queue writer。
 
+cups service 以 `make-forkexec-constructor` 启动 cupsd，进程一 fork 出来就
+返回，此时 socket 尚未监听。投影程序先用 `lpstat -o` 轮询调度器（连接失败
+时它退出码非零；最多等 60 秒，`%cups-ready-timeout-seconds`），就绪后再
+执行 `lpadmin`；否则 `lpadmin` 会与 cupsd 启动竞态，失败后 one-shot 不重试，
+开机后可能一个队列都没有。
+
+## Device Node Group
+
+CUPS 用 `files-configuration` 的 `group` 身份执行 filter 与 backend。本仓库
+的 DupriMan 队列需要 CUPS 进程组等于 bridge 组（`dupriman-<user>`），
+才能读写 `/run/dupriman/<user>/responses`。但内核把 `/dev/usb/lp*` 建成
+`root:lp` 0660：当 CUPS 组不是 `lp` 时，usb backend 打不开设备，
+`lpinfo -v` 不显示打印机，打印作业永远停在 `connecting-to-device` 的
+设备匹配重试里（usb-unix backend 匹配不到 URI 时每 5 秒无限重试）。
+
+`printing-services` 因此安装 `70-cups-printer-device-group.rules`：把
+`usbmisc` 的 `lp[0-9]*` 节点 `GROUP=` 设成同一个 CUPS 组、`MODE=0660`。
+组名从传入的 `files-configuration` 派生（`(guixcfg system printing
+service)` 的 `files-configuration-group`），不硬编码。
+
 ## Queue Projection Authentication
 
 `printing-queues` invokes `lpadmin` through `/var/run/cups/cups.sock`, never
@@ -99,8 +119,11 @@ lp -d hp-laserjet-1020 /path/to/test.pdf
 
 `lpinfo -v` 应确认 CUPS 实际发现的 URI 与 inventory 一致；若硬件报告的
 URI 不同，应只修改型号模块中的 `%hp-laserjet-1020-device-uri`，不改
-generic queue mechanism。`journalctl -b` 可用于检查 udev firmware loader
-是否成功执行。
+generic queue mechanism。`ls -l /dev/usb/lp*` 应显示节点组等于 CUPS 的
+`files-configuration` 组（Laptop 上是 `dupriman-<user>`）；若仍是
+`root:lp`，说明 `70-cups-printer-device-group.rules` 没有生效，打印会
+卡在 `connecting-to-device`。`/var/log/messages`（syslogd）可用于检查
+udev firmware loader 的执行与报错。
 
 ## 非目标
 

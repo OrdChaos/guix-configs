@@ -18,6 +18,7 @@
              (gnu system)
              (guix gexp)
              (srfi srfi-1)
+             (srfi srfi-13)
              (srfi srfi-64))
 
 (test-runner-current (test-runner-simple))
@@ -36,6 +37,12 @@
 
 (define cups-filters-for-foomatic-pdftops
   (@@ (guixcfg system printing service) %cups-filters-for-foomatic-pdftops))
+
+(define cups-printer-device-group-rules-text
+  (@@ (guixcfg system printing service) cups-printer-device-group-rules-text))
+
+(define cups-ready-timeout-seconds
+  (@@ (guixcfg system printing service) %cups-ready-timeout-seconds))
 
 (define (service-by-kind-name os name)
   (find (lambda (service)
@@ -117,6 +124,22 @@
              (service-by-kind-name host:%lenovo-legion-y7000p-os
                                    'hp-laserjet-1020-firmware-udev-rules))
 
+(test-assert
+ "P3: Laptop OS grants CUPS's process group access to printer nodes"
+ (service-by-kind-name host:%lenovo-legion-y7000p-os
+                       'cups-printer-device-group-udev-rules))
+
+(test-assert "P3: printer node rule matches usbmisc lp devices"
+             (let ((text (cups-printer-device-group-rules-text "lp")))
+               (and (string-contains text "SUBSYSTEM==\"usbmisc\"")
+                    (string-contains text "KERNEL==\"lp[0-9]*\""))))
+
+(test-assert "P3: printer node rule uses CUPS's configured group"
+             (string-contains (cups-printer-device-group-rules-text
+                               dupriman-bridge-group-name)
+                              (string-append "GROUP=\""
+                                             dupriman-bridge-group-name "\"")))
+
 (test-assert "P4: VM OS has no CUPS service"
              (not (find (lambda (service)
                           (eq? (service-kind service) cups-service-type))
@@ -129,6 +152,10 @@
 (test-assert "P4: VM OS has no HP firmware udev rule"
              (not (service-by-kind-name vm:%vm-os
                                         'hp-laserjet-1020-firmware-udev-rules)))
+
+(test-assert "P4: VM OS has no printer device group udev rule"
+             (not (service-by-kind-name vm:%vm-os
+                                        'cups-printer-device-group-udev-rules)))
 
 (test-assert "P3: Laptop OS projects DupriMan runtime directories"
              (service-by-kind-name host:%lenovo-legion-y7000p-os
