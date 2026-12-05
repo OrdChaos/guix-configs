@@ -246,6 +246,12 @@
              (string-contains %niri-portals-text
               "org.freedesktop.impl.portal.Secret=gnome-keyring;"))
 
+(test-assert "niri-portals.conf routes Print to the GTK3 backend"
+             ;; Guix 的 gtk4 未编 CUPS print backend：gnome 后端的 GTK4
+             ;; 打印对话框列不出打印机。gtk 后端是 GTK3 + CUPS backend。
+             (string-contains %niri-portals-text
+                              "org.freedesktop.impl.portal.Print=gtk;"))
+
 (test-assert "niri-portals.conf keeps ScreenCast on gnome (default chain)"
              ;; 没有把 default 收窄为 gtk——ScreenCast/Screenshot
              ;; 继续由 default=gnome;gtk; 的 gnome 优先承担。

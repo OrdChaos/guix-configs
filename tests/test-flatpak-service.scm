@@ -238,4 +238,10 @@
                   (string-contains %reconcile-source "remote-info")
                   (string-contains %reconcile-source "invoke-capture")))
 
+;; ── 全局 override：沙箱打印通道 ─────────────────────────────
+;; 沙箱默认没有 /run/cups，必须经 Flatpak 的 cups socket 才看得到打印机。
+(test-assert "global override grants the CUPS socket to every sandbox"
+             (member "cups"
+                     (@@ (guixcfg flatpak service) %flatpak-global-sockets)))
+
 (test-end "flatpak-service")

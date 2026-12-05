@@ -295,7 +295,7 @@ repo-owned override 是 **read-only declarative state**，不建议直接
 - **光标**：无原生通道；Flatpak 丢弃 `XCURSOR_PATH`，libXcursor 也不看
   `XDG_DATA_DIRS`。
 
-于是 override 做三件事：
+于是 override 做四件事：
 
 1. `[Context] filesystems`：把图标/光标**包**的 store 目录只读绑进沙箱
    （`fluent-icon-theme`、`fluent-cursor-theme`），让原生通道里的符号链
@@ -311,6 +311,11 @@ repo-owned override 是 **read-only declarative state**，不建议直接
    terminfo、VA-API/VDPAU/GBM 驱动路径），回落到 runtime 自带默认值。
    `JAVA_HOME` 有意**不** unset——需要 JVM 的应用另行透传对应 store
    （upstream Guix issue #9150；本仓库选择 unset，不绑 `/gnu/store`）。
+4. `[Context] sockets`：追加 `cups`——沙箱经 `/run/cups/cups.sock` 访问
+   宿主调度器。manifest 默认不带 cups socket 时，沙箱里既没有 `/run/cups`
+   也没有 CUPS 客户端通道，打印对话框列不出任何打印机（office 套件、
+   聊天软件等都无法打印）。只给 socket，不绑 `/run/cups` 目录、不改
+   CUPS 配置。
 
 不写 `XDG_DATA_DIRS` / `FONTCONFIG_FILE`：图标走原生 `/run/host` 通道、
 字体走补丁，避免覆盖 Flatpak 默认值（override 的 env 值不做 `$VAR`

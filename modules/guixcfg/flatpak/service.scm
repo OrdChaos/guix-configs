@@ -207,6 +207,12 @@ external app 与未知 target fail closed）。"
 (define %flatpak-resource-packages
   (list fluent-icon-theme fluent-cursor-theme))
 
+;; Sandboxed applications reach the host scheduler through /run/cups/cups.sock
+;; (Flatpak's cups socket).  Without it a print dialog inside the sandbox lists
+;; no printers at all: the sandbox has no /run/cups and no CUPS client socket.
+(define %flatpak-global-sockets
+  '("cups"))
+
 (define %flatpak-global-override-file
   (apply mixed-text-file "flatpak-global-override"
          (append (list
@@ -221,6 +227,9 @@ external app 与未知 target fail closed）。"
                   "# via the pinned flatpak-fix-fonts-icons.patch.
 "
                   "[Context]\n"
+                  "sockets="
+                  (string-join %flatpak-global-sockets ";")
+                  ";\n"
                   "filesystems=")
                  (append-map (lambda (package
                                        )
