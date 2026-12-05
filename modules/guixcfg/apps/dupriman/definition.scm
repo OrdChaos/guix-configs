@@ -1,13 +1,17 @@
-;;; DupriMan prompt daemon for the graphical primary-user session.
+;;; DupriMan application contributions (package + bridge group).
+;;;
+;;; The prompt daemon is a long-lived graphical-session process owned by the
+;;; niri session (`spawn-at-startup` in apps/niri/common.kdl): a GTK window
+;;; needs WAYLAND_DISPLAY and the D-Bus session environment, which Home
+;;; Shepherd processes do not have (and AGENT.md §7 forbids a second owner).
+;;; Upstream `dupriman prompt --help` likewise expects "supervised by the
+;;; chosen session manager".
 
 (define-module (guixcfg apps dupriman definition)
-  #:use-module (gnu home services shepherd)
   #:use-module (gnu services)
-  #:use-module (gnu services shepherd)
   #:use-module (gnu system shadow)
-  #:use-module (guix gexp)
   #:use-module (guixcfg apps model)
-  #:use-module (guixcfg system printing dupriman)
+  #:use-module (guixcfg system printing dupriman) ;dupriman-bridge-group-name
   #:use-module (virelith packages dupriman)
   #:export (%dupriman))
 
@@ -19,24 +23,4 @@
                                                       (list (user-group
                                                               (name
                                                                dupriman-bridge-group-name)
-                                                              (system? #t))))))
-               (home-services (list (simple-service 'dupriman-prompt
-                                     home-shepherd-service-type
-                                     (list (shepherd-service (documentation
-                                                              "Run the DupriMan manual-duplex confirmation prompt in the graphical session.")
-                                                             (provision '(dupriman-prompt))
-                                                             (requirement '(niri))
-                                                             (respawn? #f)
-                                                             (modules '((shepherd
-                                                                         support)))
-                                                             (start #~(make-forkexec-constructor
-                                                                       (list #$
-                                                                        (file-append
-                                                                         dupriman
-                                                                         "/bin/dupriman")
-                                                                        "prompt")
-                                                                       #:log-file
-                                                                       (string-append
-                                                                        %user-log-dir
-                                                                        "/dupriman-prompt.log")))
-                                                             (stop #~(make-kill-destructor)))))))))
+                                                              (system? #t))))))))

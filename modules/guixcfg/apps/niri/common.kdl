@@ -670,6 +670,11 @@ binds {
 // ~/.local/bin wrapper 指向 libexec 二进制——PATH 稳定名，无 store
 // 字面量；polkitd 属于 system，agent 属于 graphical session）。
 spawn-at-startup "polkit-gnome-authentication-agent-1"
+// 手动双面打印确认弹窗（apps/dupriman）：GTK 窗口需要会话的
+// WAYLAND_DISPLAY/DBus 环境，因此由 niri session 拥有（上游明确
+// 要求"由所选会话管理器监管"；Home Shepherd 进程没有 WAYLAND_DISPLAY，
+// 弹窗守护进程会启动即失败）。
+spawn-at-startup "dupriman" "prompt"
 // 输入法（apps/fcitx5：包、声明式配置、Rime userdb 持久化）。
 spawn-at-startup "fcitx5" "-d"
 // panel / wallpaper / notification daemon（apps/noctalia）：

@@ -63,6 +63,17 @@ CUPS 用 `files-configuration` 的 `group` 身份执行 filter 与 backend。本
 组名从传入的 `files-configuration` 派生（`(guixcfg system printing
 service)` 的 `files-configuration-group`），不硬编码。
 
+## DupriMan 弹窗（图形会话进程）
+
+`dupriman prompt` 是手动双面打印的确认弹窗守护进程，属于**图形会话内的
+长期进程**，由 niri session 拥有（`apps/niri/common.kdl` 的
+`spawn-at-startup "dupriman" "prompt"`；上游 `dupriman prompt --help`
+也写明由会话管理器监管）。GTK 窗口需要会话的 `WAYLAND_DISPLAY` 与
+D-Bus 会话环境；Home Shepherd 进程没有这些变量，做成 Home Shepherd
+服务时守护进程会启动即失败（`~/.local/state/shepherd/
+dupriman-prompt.log` 里的 "GTK initialization failed"），发到
+`dupriman-duplex` 的作业就会一直等待翻页确认。
+
 ## Queue Projection Authentication
 
 `printing-queues` invokes `lpadmin` through `/var/run/cups/cups.sock`, never
