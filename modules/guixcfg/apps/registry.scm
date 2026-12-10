@@ -46,6 +46,8 @@
   #:use-module (guixcfg apps gnome-keyring definition)
   #:use-module (guixcfg apps mpv definition)
   #:use-module (guixcfg apps google-chrome-stable definition)
+  #:use-module (guixcfg apps antigravity definition)
+  #:use-module (guixcfg apps camoufox definition)
   #:use-module (guixcfg apps gnupg definition)
   #:use-module (guixcfg apps seahorse definition)
   #:use-module (guixcfg apps ssh definition)
@@ -111,6 +113,8 @@
         %fastfetch
         %mpv
         %google-chrome-stable
+        %antigravity
+        %camoufox
         %gnome-keyring
         %gnupg
         %seahorse
