@@ -47,7 +47,6 @@
   #:use-module (guixcfg apps mpv definition)
   #:use-module (guixcfg apps google-chrome-stable definition)
   #:use-module (guixcfg apps antigravity definition)
-  #:use-module (guixcfg apps librewolf definition)
   #:use-module (guixcfg apps gnupg definition)
   #:use-module (guixcfg apps seahorse definition)
   #:use-module (guixcfg apps ssh definition)
@@ -113,7 +112,6 @@
         %fastfetch
         %mpv
         %google-chrome-stable
-        %librewolf
         %antigravity
         %gnome-keyring
         %gnupg
