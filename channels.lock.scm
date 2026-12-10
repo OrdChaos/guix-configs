@@ -32,7 +32,7 @@
        (name 'virelith)
        (url "https://github.com/ordchaos/virelith.git")
        (branch "master")
-       (commit "bc7cf4919cd4bc1f189a1a30869fd32fa4b8e359")
+       (commit "8fafc7daee3d5394eff3e6087c7885de702b04b4")
        (introduction
         (make-channel-introduction
          "cae11b77a64f281cc9ab45e20567e59efc37e96b"
