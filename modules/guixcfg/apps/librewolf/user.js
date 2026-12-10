@@ -24,3 +24,10 @@ user_pref("permissions.default.geo", 1);
 
 // No IPv6: switch off AAAA name lookups so connections stay IPv4-only.
 user_pref("network.dns.disableIPv6", true);
+
+// No WebRTC: it enumerates the host's network interfaces (including the
+// global IPv6 address) and reports the public address via STUN, bypassing
+// both DNS and the proxy.  network.dns.disableIPv6 does not cover it, so
+// disable RTCPeerConnection entirely.  Trade-off: WebRTC video calls and
+// screen sharing will not work.
+user_pref("media.peerconnection.enabled", false);
