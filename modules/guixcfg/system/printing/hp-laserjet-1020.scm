@@ -31,13 +31,19 @@
                     (unless (zero? (system* #$(file-append coreutils
                                                            "/bin/sleep") "3"))
                       (error "HP LaserJet 1020: USB settle delay failed"))
-                    ;; udev waits for the rule's direct child.  Keep the firmware upload
-                    ;; and its captured output pipes out of that worker.
+                    ;; udev waits for the rule's direct child.  Detach the
+                    ;; upload from that worker by redirecting its stdio to
+                    ;; /dev/null.  Do not *close* fds 0-2: Guile's system*
+                    ;; returns 127 (exec failure) when they are closed, which
+                    ;; silently skipped the upload on every printer power-up.
                     (if (zero? (primitive-fork))
                         (begin
-                          (close-fdes 0)
-                          (close-fdes 1)
-                          (close-fdes 2)
+                          (let ((null (open-fdes "/dev/null" O_RDWR)))
+                            (dup2 null 0)
+                            (dup2 null 1)
+                            (dup2 null 2)
+                            (when (> null 2)
+                              (close-fdes null)))
                           (setenv "DEVICE_URI"
                                   #$%hp-laserjet-1020-device-uri)
                           (primitive-exit (if (zero? (system* #$(file-append

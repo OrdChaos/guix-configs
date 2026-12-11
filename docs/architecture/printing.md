@@ -29,6 +29,11 @@ store-backed `program-file`：短暂等待 USB settle，然后通过 CUPS 的 US
 backend 上传 `sihp1020.dl`。这是设备 lifecycle，不是 CUPS queue state；
 它不依赖 cupsd 已启动。
 
+上传在 fork 出的子进程里执行（udev 只等规则的直接子进程）。子进程把
+0/1/2 重定向到 `/dev/null` 而**不是** `close-fdes`：Guile 的 `system*`
+在标准 fd 关闭时返回 127（exec 失败），上传会静默失败——此前每次打印机
+上电固件都没上去就是这个原因。
+
 ## Queue Projection
 
 `hp-laserjet-1020-queue` 是单一 queue inventory，声明：
