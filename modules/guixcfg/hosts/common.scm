@@ -53,6 +53,7 @@
   #:use-module (guixcfg apps registry) ;%applications（secret composition root）
   #:use-module (guixcfg apps model) ;applications-secrets、applications-system-services
   #:use-module (guixcfg system application-persistence) ;application persistence generic executor
+  #:use-module (guixcfg system virtual-camera) ;v4l2loopback（OBS Virtual Camera 设备前提）
   #:use-module (guixcfg system mount-metadata) ;gvfs-mount-metadata-service
   #:use-module (guixcfg system mihomo service) ;mihomo-service（透明代理）
   #:use-module (guixcfg system dns nm-dnsmasq) ;NetworkManager dnsmasq 专用账号
@@ -176,10 +177,17 @@ activation are both derived from this one value."
           ;; 基础设施不再按设备差异组装（NVIDIA PRIME 差异只留在
           ;; Home/environment adapter 与 OS transformation）。
           %gaming-system-services
-          ;; Wine's NTSync backend needs /dev/ntsync.  Every host shares
-          ;; the same kernel platform, so module loading is common policy.
+          ;; Wine's NTSync backend needs /dev/ntsync; OBS Virtual Camera
+          ;; needs v4l2loopback ((guixcfg system virtual-camera)).  Every
+          ;; host shares the same kernel platform, so module loading is
+          ;; common policy.  Keep a single kernel-module-loader instance:
+          ;; each instance provisions 'kernel-module-loader in Shepherd.
           (list (service kernel-module-loader-service-type
-                         '("ntsync")))
+                         (append '("ntsync") %v4l2loopback-module-names))
+                ;; 加载选项（exclusive_caps/card_label）经 /etc/modprobe.d
+                ;; 生效——modprobe wrapper 以 MODPROBE_OPTIONS="-C
+                ;; /etc/modprobe.d" 运行（与 zram 同路径）。
+                %v4l2loopback-modprobe-service)
           ;; host-only system services。
           additional-system-services
           ;; TTY 强语义（mingetty gated + 无 tty1）。
@@ -259,6 +267,13 @@ make-host-operating-system 的产物。"
     ;; Kernel platform（M1）：Nonguix standard Linux + linux-firmware +
     ;; Intel microcode（docs/architecture/boot.md）。
     (kernel %kernel)
+    ;; 树外内核模块：v4l2loopback（OBS Virtual Camera 的设备前提；
+    ;; (guixcfg system virtual-camera)）。该字段经
+    ;; linux-builder-service-type 的 package-for-kernel 以 #:linux
+    ;; %kernel 实例化——针对 runtime kernel（7.2.15）而非 upstream
+    ;; substitute 的默认 linux-libre 版本；该 derivation 已在本机
+    ;; store（模块 + module-builder），不触发内核全量编译。
+    (kernel-loadable-modules %v4l2loopback-kernel-modules)
     (firmware (list %kernel-firmware))
 
     ;; 无状态根（docs/architecture/storage.md）。
