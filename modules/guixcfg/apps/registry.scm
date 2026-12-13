@@ -45,6 +45,7 @@
   #:use-module (guixcfg apps odin definition)
   #:use-module (guixcfg apps gnome-keyring definition)
   #:use-module (guixcfg apps mpv definition)
+  #:use-module (guixcfg apps obs definition)
   #:use-module (guixcfg apps google-chrome-stable definition)
   #:use-module (guixcfg apps antigravity definition)
   #:use-module (guixcfg apps gnupg definition)
@@ -111,6 +112,7 @@
         %odin
         %fastfetch
         %mpv
+        %obs
         %google-chrome-stable
         %antigravity
         %gnome-keyring
