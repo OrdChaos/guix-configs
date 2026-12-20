@@ -33,7 +33,7 @@
 ;;; path）。host 模块实例化不再需要 GUIX_CONFIG_FACTS（LUKS UUID 是
 ;;; initrd 运行时事实，不进 OS derivation）。
 ;;;
-;;; derivation 级证明（NVIDIA module 针对 %kernel/linux-7.2 构建、
+;;; derivation 级证明（NVIDIA module 针对 %kernel/linux-7.3 构建、
 ;;; VM closure 无 NVIDIA）由 system build + closure 检查完成，不在
 ;;; 本文件（纯 Scheme 测试不触发构建）。
 

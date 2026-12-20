@@ -63,7 +63,7 @@ system bus name（`org.freedesktop.UPower.PowerProfiles`），且 TLP 1.6+
 `ActiveProfile`；用户按 **fn+q**（Lenovo EC 热模式）直接改硬件时，tlp-pd 收
 不到通知，面板显示会滞后（例如已切到红色 performance，面板仍是 balanced）。
 
-硬件渠道与机制（pinned kernel 7.2 核对）：本机 `platform-profile` provider
+硬件渠道与机制（pinned kernel 7.3 核对）：本机 `platform-profile` provider
 是 `lenovo-wmi-gamezone`；fn+q 触发 `LWMI_EVENT_THERMAL_MODE`，驱动调
 `platform_profile_notify()`，内核对该 `platform-profile` class device
 （`SUBSYSTEM=platform-profile`）发 `KOBJ_CHANGE`。`%platform-profile-sync-

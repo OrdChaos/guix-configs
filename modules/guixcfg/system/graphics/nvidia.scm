@@ -95,7 +95,7 @@
 ;;; out-of-tree module 需要重新设计第三方 module signing pipeline
 ;;; （在 Guix build phase 内用 sign-file 签名；签名私钥不得放入
 ;;; /gnu/store、不得作为普通 derivation input；禁止 activation 期
-;;; 修改 store 内 .ko）。当前 kernel（locked 7.2-x86_64.conf）：
+;;; 修改 store 内 .ko）。当前 kernel（locked 7.3-x86_64.conf）：
 ;;; CONFIG_MODULE_SIG=n 且无 lockdown——out-of-tree module 无需
 ;;; 单独签名即可加载（仅 taint）。
 

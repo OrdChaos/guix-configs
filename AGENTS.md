@@ -12,7 +12,7 @@
   - **预期编译**（用户/任务明确授权，如 kernel 升级、安装流程）：允许，
     用受控并行度（`--cores` 低值），完成后 store 缓存复用；
   - **意外触发**（build / test / repl probe 在未授权路径触发
-    `linux-7.2` 本地编译：cc1/make/vmlinux 进程树、sustained 高 CPU）
+    `linux-7.3` 本地编译：cc1/make/vmlinux 进程树、sustained 高 CPU）
     → **立即终止**：
     1. 识别进程树（顶层 client → daemon connection worker → builder）
     2. 终止 top-level client（我的进程）

@@ -7,7 +7,7 @@
 ;;;     免新密钥；
 ;;;   - nonguix 签名 key 经 system/nonguix-key.pub 授权（与
 ;;;     https://substitutes.nonguix.org/signing-key.pub 一致），nonguix
-;;;     包（linux-7.2/firmware/microcode）可走 substitute——nonguix.org
+;;;     包（linux-7.3/firmware/microcode）可走 substitute——nonguix.org
 ;;;     与 guix.moe 已于 2026-08-23 合并运营（guix-devel 2026-08-07
 ;;;     公告），且其内容已有 cache-cdn 镜像承载；
 ;;;   - 沿革：2026-08-25 曾移除（当时无镜像、可靠性存疑），2026-10-04

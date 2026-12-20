@@ -2,7 +2,7 @@
 ;;;
 ;;; 边界（先厘清“驱动”与“userspace”）：这台机器的 Bluetooth 是 Intel
 ;;; AX211（USB 8087:0033，挂在 CNVi）。kernel side 已由内核平台层提供：
-;;; btusb/btintel 模块（nonguix linux-7.2 的 kernel config）+ linux-firmware
+;;; btusb/btintel 模块（nonguix linux-7.3 的 kernel config）+ linux-firmware
 ;;; 的 intel/ibt-0041-0041.{sfi,ddc}（%kernel-firmware）。实测 hci0 已注册、
 ;;; rfkill 未 block、btusb 绑定正常，因此“驱动”本身没有故障——缺的是
 ;;; userspace BlueZ：本仓库此前没有任何 bluetooth-service-type，所以

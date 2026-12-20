@@ -27,7 +27,7 @@ kernel/firmware/microcode 的唯一权威定义在
 definition；VM/laptop 都消费它，host 不得各自定义 kernel）：
 
 - **kernel**：Nonguix standard Linux（`(nongnu packages linux)` 的
-  `linux-7.2`），经 channels.lock.scm
+  `linux-7.3`），经 channels.lock.scm
   锁定的 Nonguix revision 提供。Linux-libre 不再被任何 host 选中。
 - **firmware**：`linux-firmware`（完整 generic firmware 集）由
   `operating-system` 的 `firmware` 字段 declaratively 提供——不经

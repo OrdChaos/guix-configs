@@ -283,13 +283,14 @@ guix time-machine -C channels.lock.scm -- \
 （`-L "$PWD/modules"` 必需：工具自身不带 load path，缺了报
 `no code for module (guixcfg storage model)`——2026-08 实测。）
 
-## 阶段 4.5：Nonguix 包本地构建预检（首次 transition 必需）
+## 阶段 4.5：Nonguix 包 substitute/本地构建预检（首次 transition 必需）
 
-本项目的 runtime kernel 是 Nonguix standard Linux 7.2
-（docs/architecture/overview.md（Nonguix integration））。**第三方
-substitute（substitutes.nonguix.org）已移除（2026-08-25 决策）**——
-nonguix 包（kernel/firmware/microcode）一律本地编译：`system init`
-会本地全量编译 kernel（数十分钟；编译产物进 store，之后复用）。
+本项目的 runtime kernel 是 Nonguix standard Linux 7.3
+（docs/architecture/overview.md（Nonguix integration））。**Nonguix
+substitute 已恢复（2026-10-04；key 已授权，nonguix.org 为 origin
+兜底）**——nonguix 包（kernel/firmware/microcode）优先从 substitute
+下载；substitute 缺失时 `system init` 才本地全量编译 kernel（数十分钟；
+编译产物进 store，之后复用）。
 
 **构建临时目录**：仓库系统的 guix-daemon 已显式声明
 `TMPDIR=/var/tmp`（%common-services 的 guix-configuration tmpdir
@@ -307,7 +308,8 @@ guix time-machine -C channels.lock.scm -- build --dry-run \
   -L "$PWD/modules" -e '(@ (guixcfg system kernel-platform) %kernel)'
 ```
 
-输出为 store 路径 = 已缓存；输出 `would be built` = 需要本地编译。
+输出为 store 路径 = 已缓存；`would be downloaded` = 可走 substitute；
+`would be built` = 需要本地编译。
 
 ## 阶段 5：安装 stable identity、password hash 与 keystore
 

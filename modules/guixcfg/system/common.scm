@@ -60,7 +60,7 @@
 ;;     密钥；热对象很快，但 2026-11-11 实测部分冷 NAR 长期仅 8–18 KiB/s，
 ;;     HTTP 仍持续返回导致 Guix 不会回退，故置于 bordeaux 之后；
 ;;   - ci.guix.gnu.org：第二个官方主线兜底；
-;;   - substitutes.nonguix.org：nonguix 包（linux-7.2/firmware/
+;;   - substitutes.nonguix.org：nonguix 包（linux-7.3/firmware/
 ;;     microcode）的 substitute 源，同时是 guix.moe 农场的源站
 ;;     （2026-08-23 nonguix.org 与 guix.moe 基础设施合并，见
 ;;     guix-devel 2026-08-07 公告）；置于末尾——nonguix 内容已由
@@ -70,7 +70,7 @@
 ;;   沿革：2026-08-25 曾移除第三方 substitute（当时
 ;;   substitutes.nonguix.org 无镜像、可靠性存疑）；2026-10-04 随
 ;;   guix.moe 合并运营 + 镜像体系可用而恢复，实测本地编译的
-;;   linux-7.2.7 在其上已有对应 narinfo（nuporta 签名）。
+;;   Nonguix kernel 在其上已有对应 narinfo（nuporta 签名）。
 ;; 本地编译空间：显式声明 guix-daemon TMPDIR=/var/tmp（pinned
 ;; guix-configuration 的 tmpdir 字段 → shepherd 服务环境 TMPDIR=；
 ;; 默认 /tmp 是 7.7GB tmpfs，装不下内核编译的 ~11GB 中间产物——

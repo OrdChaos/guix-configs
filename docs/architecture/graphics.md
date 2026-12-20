@@ -206,7 +206,7 @@ nvda-new-feature（rolling selector，不固定 major）
 - **caveat**：nonguix README 明确 `nvda-new-feature` 为
   “not production-ready”（rolling branch 固有属性）；其 GPU 支持表
   确认 Ada（RTX 40 系列，本机 RTX 4050）✅。kernel 兼容表确认
-  new-feature ✅ 至 linux-7.0；本仓库 %kernel = linux-7.2，需经
+  new-feature ✅ 至 linux-7.0；本仓库 %kernel = linux-7.3，需经
   compatibility gate（open module 真实构建）确认。
 - **atomic compatibility gate**（升级 lock 或部署前逐项通过）：
   1. repository invariants（N8-N10 / P2 / P8 / 全量套件）；

@@ -270,9 +270,9 @@ make-host-operating-system 的产物。"
     ;; 树外内核模块：v4l2loopback（OBS Virtual Camera 的设备前提；
     ;; (guixcfg system virtual-camera)）。该字段经
     ;; linux-builder-service-type 的 package-for-kernel 以 #:linux
-    ;; %kernel 实例化——针对 runtime kernel（7.2.15）而非 upstream
-    ;; substitute 的默认 linux-libre 版本；该 derivation 已在本机
-    ;; store（模块 + module-builder），不触发内核全量编译。
+    ;; %kernel 实例化——针对 runtime kernel（7.3.9）而非 upstream
+    ;; substitute 的默认 linux-libre 版本；它只构建 v4l2loopback
+    ;; 模块（升级 kernel 后需针对新 kernel 重建），不触发内核全量编译。
     (kernel-loadable-modules %v4l2loopback-kernel-modules)
     (firmware (list %kernel-firmware))
 

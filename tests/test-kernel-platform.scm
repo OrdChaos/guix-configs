@@ -31,7 +31,7 @@
              (guix packages) ;package-name
              (guix gexp) ;file-append-base/suffix、program-file?
              (gnu system) ;operating-system-*
-             (nongnu packages linux) ;linux-7.2、intel-microcode（nonguix）
+             (nongnu packages linux) ;linux-7.3、intel-microcode（nonguix）
              (nongnu system linux-initrd) ;microcode-initrd
              (ice-9 rdelim)
              (srfi srfi-1)
@@ -144,7 +144,7 @@
 (test-assert "K7: UKI deploy program builds from the selected kernel path"
              ;; program-file 结构检查；完整 UKI build 由 M1-6 的
              ;; system build --dry-run 证明（最终 derivation 使用
-             ;; nonguix linux 7.1 source）。
+             ;; nonguix linux 7.3 source）。
              (let* ((bp (boot-plan (kernel (operating-system-kernel-file
                                             %vm-os))
                                    (initrd (computed-file "test-initrd"

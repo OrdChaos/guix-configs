@@ -8,7 +8,7 @@ Laptop 的 Bluetooth userspace（BlueZ）与配对状态持久化。
 模块**，由内核平台层提供且实测正常：
 
 - 驱动模块 `btusb` / `btintel`（`(gnu services linux)` 无关，来自 nonguix
-  `linux-7.2` 的 kernel config：`CONFIG_BT_HCIBTUSB=m`、`CONFIG_BT_INTEL=m`
+  `linux-7.3` 的 kernel config：`CONFIG_BT_HCIBTUSB=m`、`CONFIG_BT_INTEL=m`
   等）；
 - firmware `intel/ibt-0041-0041.{sfi,ddc}`（`%kernel-firmware` =
   nonguix `linux-firmware`）；

@@ -25,7 +25,7 @@ OFFICIAL；项目 invariant 需要 → THIN ADAPTER / KEEP（custom）。
 | TPM PCR7 unlock | guixcfg custom（KEEP） | — | `boot/tpm-unlock.scm` + initrd + tpm2-tools | PCR7-only policy；initrd 组合 |
 | UKI / Secure Boot / Limine | guixcfg custom（KEEP） | — | `boot/uki.scm`/`uki-bootloader.scm`/`limine-menu.scm` | A/B deployment、签名、Normal/Recovery 菜单 |
 | Custom initrd | guixcfg custom（KEEP） | raw-initrd 骨架（`gnu system linux-initrd`） | `boot/initrd.scm`（ephemeral-root-initrd + microcode composition） | LUKS/TPM/root-generation 选择需在 pre-mount 顺序中 |
-| Kernel platform | guixcfg adapter（KEEP） | Nonguix `linux-7.2`/`linux-firmware`/`microcode-initrd` | `system/kernel-platform.scm` | exact pinned kernel + firmware + Intel microcode |
+| Kernel platform | guixcfg adapter（KEEP） | Nonguix `linux-7.3`/`linux-firmware`/`microcode-initrd` | `system/kernel-platform.scm` | exact pinned kernel + firmware + Intel microcode |
 | atomic-file helper | guixcfg custom（KEEP） | Guix 官方 helper 无 parent-dir fsync | `utils/atomic-file.scm` | crash-durable 语义（fsync file + parent） |
 | Home pivot cleanup | guixcfg shim（NARROW） | 上游 symlink-manager 无 stale pivot 处理（pinned 实测） | `home/pivot.scm`（保守判定 + unlink） | removal condition：上游修复后删 |
 | NVIDIA proprietary | guixcfg active adapter | Nonguix `nonguix-transformation-nvidia` | `system/graphics/nvidia.scm` | Laptop 启用 open module/KMS/PRIME；保留项目参数与服务边界 |
