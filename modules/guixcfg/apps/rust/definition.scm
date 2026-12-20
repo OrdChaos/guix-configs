@@ -26,19 +26,23 @@
 (define %rust-toolchains
   (list (rust-toolchain-entry "1.99.0"
                               #:components '("rust-analyzer-preview"
-                                             "rust-src")
+                                             "rust-src"
+                                             "llvm-tools-preview")
                               #:targets %rust-targets)
         (rust-toolchain-entry %rust-version
                               #:components '("rust-analyzer-preview"
-                                             "rust-src")
+                                             "rust-src"
+                                             "llvm-tools-preview")
                               #:targets %rust-targets)
         (rust-toolchain-entry "nightly-2026-08-01"
                               #:components '("rust-analyzer-preview"
-                                             "rust-src")
+                                             "rust-src"
+                                             "llvm-tools-preview")
                               #:targets %rust-targets)
         (rust-toolchain-entry %rust-nightly-version
                               #:components '("rust-analyzer-preview"
-                                             "rust-src")
+                                             "rust-src"
+                                             "llvm-tools-preview")
                               #:targets %rust-targets)))
 
 (define %rust
