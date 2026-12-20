@@ -13,19 +13,33 @@
 (define %rust-nightly-version
   "nightly-2026-10-23")
 
+;; Bare-metal and UEFI targets shared by every declared toolchain.  Upstream
+;; provides no loongarch64-unknown-uefi target, so only the available target
+;; forms are declared.
+(define %rust-targets
+  '("x86_64-unknown-uefi"
+    "aarch64-unknown-uefi"
+    "x86_64-unknown-none"
+    "aarch64-unknown-none"
+    "loongarch64-unknown-none"))
+
 (define %rust-toolchains
   (list (rust-toolchain-entry "1.99.0"
                               #:components '("rust-analyzer-preview"
-                                             "rust-src"))
+                                             "rust-src")
+                              #:targets %rust-targets)
         (rust-toolchain-entry %rust-version
                               #:components '("rust-analyzer-preview"
-                                             "rust-src"))
+                                             "rust-src")
+                              #:targets %rust-targets)
         (rust-toolchain-entry "nightly-2026-08-01"
                               #:components '("rust-analyzer-preview"
-                                             "rust-src"))
+                                             "rust-src")
+                              #:targets %rust-targets)
         (rust-toolchain-entry %rust-nightly-version
                               #:components '("rust-analyzer-preview"
-                                             "rust-src"))))
+                                             "rust-src")
+                              #:targets %rust-targets)))
 
 (define %rust
   (application (name 'rust)
