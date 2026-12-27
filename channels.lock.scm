@@ -2,7 +2,7 @@
        (name 'guix)
        (url "https://codeberg.org/guix/guix.git")
        (branch "master")
-       (commit "440ad81a1d88d981891e4647b18c608963a20326")
+       (commit "aa42dc713dc026a04f035023d041c4d4a7b7e35f")
        (introduction
         (make-channel-introduction
          "9edb3f66fd807b096b48283debdcddccfea34bad"
@@ -12,7 +12,7 @@
        (name 'nonguix)
        (url "https://gitlab.com/nonguix/nonguix")
        (branch "master")
-       (commit "1cad46ee160fb86771e24f58c4416f88ea09dd4b")
+       (commit "2bd10bd1021455050cd0889e265ed715b9c872d6")
        (introduction
         (make-channel-introduction
          "897c1a470da759236cc11798f4e0a5f7d4d59fbc"
@@ -32,7 +32,7 @@
        (name 'virelith)
        (url "https://github.com/ordchaos/virelith.git")
        (branch "master")
-       (commit "a4c0727b7d1c12079b1ab5560a844855daa9e809")
+       (commit "110f71ca3cc6a3647d2b977a8eb362d86e62d1d1")
        (introduction
         (make-channel-introduction
          "cae11b77a64f281cc9ab45e20567e59efc37e96b"
@@ -42,7 +42,7 @@
        (name 'guix-rust-toolchain)
        (url "https://github.com/OrdChaos/guix-rust-toolchain.git")
        (branch "master")
-       (commit "78001823acf89e7cb90e4b5cceaa46e76b04b5b0")
+       (commit "dad6923ba91c1a981349c54028ac9e9dd4a7607e")
        (introduction
         (make-channel-introduction
          "7eb3c7727b341ac671f1b7a06054a8aacc28cb52"
@@ -52,4 +52,4 @@
        (name 'bluebox)
        (url "https://codeberg.org/lapislazuli/bluebox")
        (branch "main")
-       (commit "db72ed92aca17d4ca7b85e6bd6ee3c210c7cb2ae")))
+       (commit "49b4aab503c50257430264138bcab97e2deadf8d")))
