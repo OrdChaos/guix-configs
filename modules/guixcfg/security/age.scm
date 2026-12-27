@@ -166,7 +166,10 @@ ROOT/modules/guixcfg/security/secrets/age/stable-identity.age。默认
               (file-exists? enc-file))
       (error "stable identity already exists; refusing to overwrite" pub-file
              enc-file))
-    (let* ((identity (invoke-capture "age-keygen"))
+    ;; age 1.4.0 默认生成 post-quantum hybrid identity（age1pq1...），
+    ;; 但 stable identity 的契约/已有 stable.agepub 是 classic X25519
+    ;; （age1...，recipient-format? 只接受该形态）；显式关闭 PQ。
+    (let* ((identity (invoke-capture "age-keygen" "-pq=false"))
            (recipient (derive-recipient identity)))
       (unless (recipient-format? recipient)
         (error "derived recipient has unexpected format" recipient))
