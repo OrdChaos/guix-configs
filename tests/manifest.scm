@@ -13,6 +13,7 @@
     "tests/test-niri-config.scm"
     "tests/test-satty.scm"
     "tests/test-noctalia-seed.scm"
+    "tests/test-display-color.scm"
     "tests/test-selection.scm"
     "tests/test-vscode.scm"
     "tests/test-xdg-policy.scm"))

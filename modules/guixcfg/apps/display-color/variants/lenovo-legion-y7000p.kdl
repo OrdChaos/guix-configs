@@ -1,0 +1,11 @@
+// display-color fragment（application-owned；由 display-color 的
+// lenovo-legion-y7000p variant 安装到 ~/.config/niri/display-color.kdl，
+// niri config.kdl include 该文件）。
+//
+// 本机面板的出厂 Lenovo X-Rite VCGT 由 wlr-vcgt-loader 加载到 CRTC
+// gamma LUT。同一个 output 只允许一个 wlr-gamma-control client：
+// Noctalia night light 必须保持 disabled（[nightlight] enabled = false）。
+//
+// loader 必须常驻；shell 循环在它退出或输出重新枚举后重启。它替代了
+// 之前的 Noctalia 7000K 近似校正。
+spawn-sh-at-startup "while true; do wlr-vcgt-loader -p \"$HOME/.config/display-color/lenovo-legion-y7000p.icm\" -o eDP-1; sleep 1; done"

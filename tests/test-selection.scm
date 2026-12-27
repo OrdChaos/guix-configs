@@ -42,8 +42,9 @@
                     (not (member 'files fields)))))
 
 ;; ── laptop host 只做 logical selection ───────────────────────
-(test-assert "laptop selections are logical (niri, laptop)"
-             (equal? '((niri laptop))
+(test-assert "laptop selections are logical (niri/laptop and display-color/lenovo-legion-y7000p)"
+             (equal? '((niri laptop)
+                       (display-color lenovo-legion-y7000p))
                      (map (lambda (s)
                             (list (application-configuration-selection-application
                                    s)

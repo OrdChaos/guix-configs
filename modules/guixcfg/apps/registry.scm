@@ -15,6 +15,7 @@
   #:use-module (guixcfg apps git definition)
   #:use-module (guixcfg apps dbus definition)
   #:use-module (guixcfg apps niri definition)
+  #:use-module (guixcfg apps display-color definition)
   #:use-module (guixcfg apps noctalia definition)
   #:use-module (guixcfg apps pipewire definition)
   #:use-module (guixcfg apps ghostty definition)
@@ -82,6 +83,7 @@
         %git
         %dbus
         %niri
+        %display-color
         %noctalia
         %pipewire
         %ghostty

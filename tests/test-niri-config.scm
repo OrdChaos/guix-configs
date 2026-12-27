@@ -54,6 +54,9 @@
 (test-assert "config.kdl includes noctalia.kdl as optional"
              (string-contains %config-kdl
                               "include \"noctalia.kdl\" optional=true"))
+(test-assert "config.kdl includes display-color.kdl as optional"
+             (string-contains %config-kdl
+                              "include \"display-color.kdl\" optional=true"))
 (test-assert "config.kdl contains no behavior nodes (thin entrypoint)"
              ;; 检查顶层节点形态（注释中的说明文字不算）。
              (not (text-contains-any? %config-kdl
@@ -137,8 +140,9 @@
 
 ;; ── 8. host 层组合：laptop 只做 logical selection，generic
 ;;     resolver 把 niri 'laptop variant 解析进 home ───────────
-(test-assert "laptop selects the niri laptop variant (logical only)"
-             (equal? '((niri laptop))
+(test-assert "laptop selects niri/laptop and display-color/lenovo-legion-y7000p (logical only)"
+             (equal? '((niri laptop)
+                       (display-color lenovo-legion-y7000p))
                      (map (lambda (s)
                             (list (application-configuration-selection-application
                                    s)
@@ -192,6 +196,13 @@
                   (file-exists? (string-append %laptop-config-dir
                                                "/common.kdl"))
                   (file-exists? (string-append %laptop-config-dir "/host.kdl"))))
+
+(test-assert
+ "laptop config dir contains display-color.kdl and the panel ICC"
+ (and (file-exists? (string-append %laptop-config-dir
+                                   "/display-color.kdl"))
+      (file-exists? (string-append (dirname %laptop-config-dir)
+                                   "/display-color/lenovo-legion-y7000p.icm"))))
 
 ;; ── 10. niri portal backend policy（niri-portals.conf）────────
 ;; FileChooser 不覆盖、走 default=gnome;gtk 的 gnome 后端：
@@ -261,6 +272,13 @@
              (and (file-exists? (string-append %vm-config-dir "/config.kdl"))
                   (file-exists? (string-append %vm-config-dir "/common.kdl"))
                   (not (file-exists? (string-append %vm-config-dir "/host.kdl")))))
+
+(test-assert
+ "VM config dir has no display-color fragment or panel ICC"
+ (and (not (file-exists? (string-append %vm-config-dir
+                                        "/display-color.kdl")))
+      (not (file-exists? (string-append (dirname %vm-config-dir)
+                                        "/display-color/lenovo-legion-y7000p.icm")))))
 
 (test-assert "neither config dir installs noctalia.kdl (runtime-owned)"
              (and (not (file-exists? (string-append %laptop-config-dir

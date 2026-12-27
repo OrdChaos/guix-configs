@@ -14,8 +14,12 @@
 //   - host.kdl：host/profile 层经 generic extra-configuration-files
 //     机制贡献的机器事实（本文件 optional——无 host 贡献的机器上
 //     不存在，如 VM）；
+//   - display-color.kdl：display-color 的 host variant 安装的
+//     session 启动片段（loader 的唯一 lifecycle owner 是 niri
+//     session；无该片段的主机——如 VM——optional 缺失）。
 //   - noctalia.kdl：Noctalia 运行时生成（唯一 owner = Noctalia，
 //     Guix Home 不安装；本文件只 include 不声明）。
 include "common.kdl"
 include "host.kdl" optional=true
+include "display-color.kdl" optional=true
 include "noctalia.kdl" optional=true

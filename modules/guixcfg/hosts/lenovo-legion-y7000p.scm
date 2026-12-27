@@ -75,7 +75,11 @@
 ;; variant 背后的文件或目标路径不要求修改这里。
 (define %lenovo-legion-y7000p-application-configuration-selections
   (list (application-configuration-selection (application 'niri)
-                                             (variant 'laptop))))
+                                             (variant 'laptop))
+        ;; 本机内屏的出厂 VCGT + niri session 启动片段；host 只选
+        ;; logical variant，文件与 loader 包由 application 拥有。
+        (application-configuration-selection (application 'display-color)
+                                             (variant 'lenovo-legion-y7000p))))
 
 ;; seed 的 logical selection（同一 host-agnostic boundary）：Noctalia
 ;; 的锁屏 widget 布局绑定内屏 connector（eDP-1）与这块面板的尺寸，
