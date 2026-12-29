@@ -25,6 +25,7 @@
   #:use-module (guixcfg flatpak applications an-anime-game-launcher definition)
   #:use-module (guixcfg flatpak applications sleepy-launcher definition)
   #:use-module (guixcfg flatpak applications steam definition)
+  #:use-module (guixcfg flatpak applications bedrock-on-linux definition)
   #:use-module (guixcfg flatpak applications telegram definition)
   #:use-module (guixcfg flatpak applications platen definition)
   #:use-module (guixcfg flatpak applications tuba definition)
@@ -73,6 +74,7 @@
         %flatpak-an-anime-game-launcher
         %flatpak-sleepy-launcher
         %flatpak-steam
+        %flatpak-bedrock-on-linux
         %flatpak-telegram
         %flatpak-platten
         %flatpak-tuba
@@ -96,6 +98,7 @@
        an-anime-game-launcher
        sleepy-launcher
        steam
+       bedrock-on-linux
        telegram
        platen
        tuba
