@@ -2,7 +2,7 @@
        (name 'guix)
        (url "https://codeberg.org/guix/guix.git")
        (branch "master")
-       (commit "aa42dc713dc026a04f035023d041c4d4a7b7e35f")
+       (commit "018ad9eb12ac5ed0579da242999ab8882ba0aec2")
        (introduction
         (make-channel-introduction
          "9edb3f66fd807b096b48283debdcddccfea34bad"
@@ -22,7 +22,7 @@
        (name 'rosenthal)
        (url "https://codeberg.org/hako/rosenthal.git")
        (branch "trunk")
-       (commit "0c7b110f445ef15b2f0b10186236cc305ec448d7")
+       (commit "0ebb98e6702845c3d5a97f10e0faacb718398242")
        (introduction
         (make-channel-introduction
          "7677db76330121a901604dfbad19077893865f35"
@@ -42,7 +42,7 @@
        (name 'guix-rust-toolchain)
        (url "https://github.com/OrdChaos/guix-rust-toolchain.git")
        (branch "master")
-       (commit "dad6923ba91c1a981349c54028ac9e9dd4a7607e")
+       (commit "f0475344d2357ab6572e768f079f4a5bdab8413f")
        (introduction
         (make-channel-introduction
          "7eb3c7727b341ac671f1b7a06054a8aacc28cb52"
@@ -52,4 +52,4 @@
        (name 'bluebox)
        (url "https://codeberg.org/lapislazuli/bluebox")
        (branch "main")
-       (commit "49b4aab503c50257430264138bcab97e2deadf8d")))
+       (commit "9fcbeddbf191a1b3ce0c48b2765a94bfecabfc22")))
